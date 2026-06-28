@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apolo 13 - Portal de Datos</title>
+    <!-- Sci-fi font -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Introducción -->
+    <div id="intro-screen" class="intro-overlay">
+        <div class="intro-content">
+            <h1>LA CARRERA ESPACIAL</h1>
+            <button id="btn-iniciar-mision" class="btn-intro">INICIAR MISIÓN</button>
+            <p class="intro-subtitle">Haz clic para activar sistemas</p>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-title">PORTAL DE DATOS DE APOLO 13 Y LA CARRERA ESPACIAL</div>
+            <div class="top-status">
+                <span class="status-dot"></span> EN LÍNEA
+            </div>
+        </header>
+
+        <div class="main-content">
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">DESGLOSE DE LA MISIÓN</div>
+                
+                <ul class="nav-list">
+                    <li class="nav-group">
+                        <div class="nav-title">- CONTEXTO HISTÓRICO</div>
+                        <ul class="sub-nav">
+                            <li class="nav-item" data-target="contexto">La Carrera Espacial y Guerra Fría</li>
+                            <li class="nav-item" data-target="luna">Objetivo: La Luna</li>
+                        </ul>
+                    </li>
+                    <li class="nav-group">
+                        <div class="nav-title">- LA MISIÓN APOLO 13</div>
+                        <ul class="sub-nav">
+                            <li class="nav-item" data-target="mision">Tripulación y Nave: Odyssey/Aquarius</li>
+                            <li class="nav-item" data-target="lanzamiento">El Lanzamiento (11 Abril 1970)</li>
+                        </ul>
+                    </li>
+                    <li class="nav-group highlight-group">
+                        <div class="nav-title">- LA CRISIS</div>
+                        <ul class="sub-nav">
+                            <li class="nav-item warning" data-target="explosion">La Explosión (13 Abril) &rarr;</li>
+                            <li class="nav-item" data-target="danos">Evaluación de Daños</li>
+                        </ul>
+                    </li>
+                    <li class="nav-group">
+                        <div class="nav-title">- EL RESCATE</div>
+                        <ul class="sub-nav">
+                            <li class="nav-item" data-target="control">Estrategias de Control de Misión</li>
+                            <li class="nav-item" data-target="reentrada">Reentrada y Splashdown</li>
+                            <li class="nav-item" data-target="consecuencias">Impacto en el Presente</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <button class="recursos-btn" data-target="fuente">RECURSOS<br>EDUCATIVOS</button>
+            </aside>
+
+            <!-- Main Diagram Area -->
+            <main class="diagram-area">
+                
+                <!-- Diagram Container -->
+                <div class="diagram-wrapper">
+                    <!-- SVG Orbit Map -->
+                    <svg class="orbit-svg" viewBox="0 0 1000 600">
+                        <!-- Trajectory paths (Figure 8) -->
+                        <path id="orbit-path" d="M 250 400 C 400 100, 600 200, 750 300 C 900 400, 950 250, 900 150 C 850 50, 750 200, 600 400 C 400 650, 100 650, 250 400 Z" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="10 5" opacity="0.4" />
+                        
+                        <!-- Glow filter para nave y nodos -->
+                        <defs>
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Nave animada recorriendo la órbita -->
+                        <g filter="url(#glow)">
+                            <circle cx="0" cy="0" r="4" fill="#F2C94C" />
+                            <animateMotion dur="25s" repeatCount="indefinite" path="M 250 400 C 400 100, 600 200, 750 300 C 900 400, 950 250, 900 150 C 850 50, 750 200, 600 400 C 400 650, 100 650, 250 400 Z" />
+                        </g>
+
+                        <!-- Static Background Graphics -->
+                        <!-- Earth -->
+                        <circle cx="650" cy="350" r="150" fill="#0A1118" stroke="#00E5FF" stroke-width="1.5" opacity="0.8"/>
+                        <!-- Grid lines for Earth -->
+                        <path d="M 500 350 Q 650 410 800 350 M 500 350 Q 650 290 800 350 M 650 200 Q 710 350 650 500 M 650 200 Q 590 350 650 500" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.3"/>
+                        
+                        <!-- Moon -->
+                        <circle cx="900" cy="180" r="40" fill="#0A1118" stroke="#C5C6C7" stroke-width="1.5"/>
+                        <path d="M 880 160 Q 890 170 870 180" fill="none" stroke="#C5C6C7" stroke-width="1" opacity="0.5"/>
+                        
+                        <!-- Interactive Nodes -->
+                        <!-- 1. Lanzamiento -->
+                        <g class="node-group" data-target="lanzamiento" transform="translate(180, 520)">
+                            <rect x="-10" y="-10" width="20" height="20" fill="#0A1118" stroke="#00E5FF" stroke-width="2" class="node-rect"/>
+                            <text x="0" y="30" text-anchor="middle" fill="#C5C6C7" font-size="14" font-family="Share Tech Mono">Lanzamiento</text>
+                        </g>
+
+                        <!-- 2. Trayectoria de Ida -->
+                        <g class="node-group" data-target="mision" transform="translate(350, 280)">
+                            <circle cx="0" cy="0" r="10" fill="#0A1118" stroke="#00E5FF" stroke-width="2" class="node-circle"/>
+                            <text x="0" y="-20" text-anchor="middle" fill="#C5C6C7" font-size="14" font-family="Share Tech Mono">Trayectoria Ida</text>
+                        </g>
+
+                        <!-- 3. Accidente (Warning Box) -->
+                        <g class="node-group warning-node" data-target="explosion" transform="translate(480, 480)">
+                            <rect x="-25" y="-25" width="50" height="50" fill="#0A1118" stroke="#F2C94C" stroke-width="2" class="node-warning"/>
+                            <path d="M -15 -15 L 15 15 M 15 -15 L -15 15" stroke="#F2C94C" stroke-width="2" />
+                            <rect x="-55" y="35" width="110" height="25" fill="#0A1118" stroke="#F2C94C" stroke-width="1"/>
+                            <text x="0" y="52" text-anchor="middle" fill="#F2C94C" font-size="14" font-family="Share Tech Mono">EL ACCIDENTE</text>
+                        </g>
+                        
+                        <!-- 4. Servicio Capsula (Warning) -->
+                        <g class="node-group warning-node" data-target="danos" transform="translate(720, 150)">
+                            <rect x="-30" y="-40" width="60" height="80" fill="#0A1118" stroke="#F2C94C" stroke-width="2" class="node-warning"/>
+                            <path d="M -15 -25 L 15 5 M 15 -25 L -15 5" stroke="#F2C94C" stroke-width="2" />
+                            <text x="0" y="25" text-anchor="middle" fill="#F2C94C" font-size="12" font-family="Share Tech Mono">SERVICO</text>
+                            <text x="0" y="38" text-anchor="middle" fill="#F2C94C" font-size="12" font-family="Share Tech Mono">CAPSUL:</text>
+                        </g>
+
+                        <!-- 5. Control de Mision -->
+                        <g class="node-group" data-target="control" transform="translate(680, 560)">
+                            <circle cx="0" cy="0" r="10" fill="#0A1118" stroke="#00E5FF" stroke-width="2" class="node-circle"/>
+                            <text x="0" y="30" text-anchor="middle" fill="#C5C6C7" font-size="14" font-family="Share Tech Mono">Control Misión</text>
+                        </g>
+
+                        <!-- 6. Retorno -->
+                        <g class="node-group" data-target="consecuencias" transform="translate(850, 480)">
+                            <circle cx="0" cy="0" r="10" fill="#0A1118" stroke="#00E5FF" stroke-width="2" class="node-circle"/>
+                            <text x="0" y="30" text-anchor="middle" fill="#C5C6C7" font-size="14" font-family="Share Tech Mono">Trayectoria Regreso</text>
+                        </g>
+
+                        <!-- 7. Splashdown -->
+                        <g class="node-group" data-target="reentrada" transform="translate(800, 380)">
+                            <path d="M 0 -15 L 15 10 L -15 10 Z" fill="#0A1118" stroke="#00E5FF" stroke-width="2" class="node-poly"/>
+                            <text x="0" y="30" text-anchor="middle" fill="#C5C6C7" font-size="14" font-family="Share Tech Mono">Splashdown</text>
+                        </g>
+                    </svg>
+
+                    <!-- Floating Data Display (Hidden initially) -->
+                    <div class="data-display-panel" id="dataPanel">
+                        <div class="panel-header">
+                            <span class="panel-title" id="panelTitle">DESENCRIPTANDO...</span>
+                            <button class="close-btn" id="closePanel">X</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="typewriter-content" id="panelContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diagram-footer">
+                    > SELECCIONE UNA SECCIÓN ORBITAL PARA DESENCRIPTAR INFORMACIÓN <span class="blink-cursor">_</span>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
